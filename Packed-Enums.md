@@ -19,7 +19,7 @@ Requires a C++20 compiler.
 
 Declare and initialize an enum with the config-specified default value.
 
-### Examples
+# Examples
 ```
 enum class EDirectionFlags : uint8_t { North = 1, East = 2, South = 4, West = 8 }
 
