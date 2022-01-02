@@ -2,23 +2,30 @@
 Both Value Enums and Flag Enums can be packed more tightly within a struct by utilizing bit fields.
 Several macros are provided to handle this:
 
+### C++ 11/14/17
+
 **ENUMBRA_PACK_UNINITIALIZED(Enum, Name)**
 
-Declare an enum. The value is NOT initialized, you must do so through your own constructor.
+Declare an enum. The value is NOT initialized, you must do so through your constructor.  
 
 **ENUMBRA_INIT_DEFAULT(Name)**
 
-Use inside a constructor initializer list to initialize the value of the member declared with ENUMBRA_PACK_UNINITIALIZED.
+Use inside a constructor initializer list to initialize the member with the config-specified default value.
+
+**ENUMBRA_INIT(Name, InitValue)**
+
+Use inside a constructor initializer list to initialize the member with a user-given value.  
+The type of InitValue is checked at compile-time to make sure it is a valid enumbra type.  
+
+### C++ 20
 
 **ENUMBRA_PACK_INIT(Enum, Name, InitValue)**
 
-Requires a C++20 compiler.  
 Declare and initialize an enum with a user-given value.  
 The type of InitValue is checked at compile-time to make sure it is a valid enumbra type.  
 
 **ENUMBRA_PACK_INIT_DEFAULT(Enum, Name)**
 
-Requires a C++20 compiler.  
 Declare and initialize an enum with the config-specified default value.  
 
 # Examples
@@ -27,29 +34,28 @@ enum class EDirectionFlags : uint8_t { North = 1, East = 2, South = 4, West = 8 
 
 struct Packed
 {
-    // ENUMBRA_PACK_UNINITIALIZED macro will expand to:
-    // EDirectionFlags::Value Player1Directions : EDirectionFlags::bits_required_storage();
     ENUMBRA_PACK_UNINITIALIZED(EDirectionFlags, Player1Directions);
     ENUMBRA_PACK_UNINITIALIZED(EDirectionFlags, Player2Directions);
     ENUMBRA_PACK_UNINITIALIZED(EDirectionFlags, Player3Directions);
+    ENUMBRA_PACK_UNINITIALIZED(EDirectionFlags, Player4Directions);
 
-    // Constructor to initialize values
+    // Constructor is required to initialize values!
     Packed() :
-        ENUMBRA_INIT_DEFAULT(Player1Directions),
-        Player1Directions(EDirectionFlags::default_value()), // Initialize with config-defined default value
-        Player2Directions(EDirectionFlags::SOUTH), // Initialize with fixed value
-        Player3Directions() // NOT RECOMMENDED! 
+        ENUMBRA_INIT_DEFAULT(Player1Directions), // Initialize with config-defined default value
+        ENUMBRA_INIT(Player2Directions, EDirectionFlags::SOUTH), // Initialize with a fixed value
+        Player3Directions() // NEVER DO THIS! 
             // This will zero-initialize the value, but zero may not be a valid value for that enum!
     { }
 };
 static_assert(sizeof(Packed) == 2); // each enum requires 4 bits and the underlying type is uint8_t
 
 // Bit field initializers are also supported on C++20 compilers:
-struct PackedInit
+struct PackedInline
 {
     ENUMBRA_PACK_INIT(EDirectionFlags, Player1, EDirectionFlags::West);
     ENUMBRA_PACK_INIT(EDirectionFlags, Player2, EDirectionFlags::North | EDirectionFlags::South);
     ENUMBRA_PACK_INIT_DEFAULT(EDirectionFlags, Player3);
+    ENUMBRA_PACK_INIT_DEFAULT(EDirectionFlags, Player4);
 
     // Constructor not required
 };
