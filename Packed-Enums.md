@@ -1,0 +1,60 @@
+# C++ Packed Enums
+Both Value Enums and Flag Enums can be packed more tightly within a struct by utilizing bit fields.
+Several macros are provided to handle this:
+
+### ENUMBRA_PACK_UNINITIALIZED(Enum, Name)
+
+Declare an enum. The value is NOT initialized, you must do so through your own constructor.
+
+### ENUMBRA_PACK_INIT(Enum, Name, InitValue)
+Requires a C++20 compiler.
+
+Declare and initialize an enum with a user-given value.
+
+The type of InitValue is checked at compile-time to make sure it is a valid enumbra type.
+
+### ENUMBRA_PACK_INIT_DEFAULT(Enum, Name)
+Requires a C++20 compiler.
+
+Declare and initialize an enum with the config-specified default value.
+
+### Examples
+```
+enum class EDirectionFlags : uint8_t { North = 1, East = 2, South = 4, West = 8 }
+
+struct Packed
+{
+    // ENUMBRA_PACK_UNINITIALIZED macro will expand to:
+    // EDirectionFlags::Value Player1Directions : EDirectionFlags::bits_required_storage();
+    ENUMBRA_PACK_UNINITIALIZED(EDirectionFlags, Player1Directions);
+    ENUMBRA_PACK_UNINITIALIZED(EDirectionFlags, Player2Directions);
+    ENUMBRA_PACK_UNINITIALIZED(EDirectionFlags, Player3Directions);
+
+    // Constructor to initialize values
+    Packed() :
+        Player1Directions(EDirectionFlags::default_value()), // Initialize with config-defined default value
+        Player2Directions(EDirectionFlags::SOUTH), // Initialize with fixed value
+        Player3Directions() // NOT RECOMMENDED! 
+            // This will zero-initialize the value, but zero may not be a valid value for that enum!
+    { }
+};
+static_assert(sizeof(Packed) == 2); // each enum requires 4 bits and the underlying type is uint8_t
+
+// Bit field initializers are also supported on C++20 compilers:
+struct PackedInit
+{
+    ENUMBRA_PACK_INIT(EDirectionFlags, Player1, EDirectionFlags::West);
+    ENUMBRA_PACK_INIT(EDirectionFlags, Player2, EDirectionFlags::North | EDirectionFlags::South);
+    ENUMBRA_PACK_INIT_DEFAULT(EDirectionFlags, Player3);
+
+    // Constructor not required
+};
+```
+
+All of the general rules of [C++ bit fields](https://en.cppreference.com/w/cpp/language/bit_field) still apply:
+* Their layout is implementation defined and non-portable, so do not transfer them over the network or serialize without a conversion method.
+It is implementation defined if bit fields may straddle type boundaries or introduce padding.
+* The underlying type of an enum determines the minimum storage, padding, and alignment.
+* Adjacent bit fields with differing underlying types may or may not share storage.
+* Bit fields are more compact in memory but require extra instructions to pack/unpack. Benchmark your use-case to determine if they are the right choice.
+* enumbra specific: The provided `|=`,`&=`, and `^=` operator overloads DO NOT return a reference, since doing so is not possible with bit fields.
