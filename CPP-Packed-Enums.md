@@ -6,18 +6,20 @@ Several macros are provided to handle this:
 
 Declare an enum. The value is NOT initialized, you must do so through your own constructor.
 
+**ENUMBRA_INIT_DEFAULT(Name)**
+
+Use inside a constructor initializer list to initialize the value of the member declared with ENUMBRA_PACK_UNINITIALIZED.
+
 **ENUMBRA_PACK_INIT(Enum, Name, InitValue)**
 
-Requires a C++20 compiler.
-
-Declare and initialize an enum with a user-given value.
-
-The type of InitValue is checked at compile-time to make sure it is a valid enumbra type.
+Requires a C++20 compiler.  
+Declare and initialize an enum with a user-given value.  
+The type of InitValue is checked at compile-time to make sure it is a valid enumbra type.  
 
 **ENUMBRA_PACK_INIT_DEFAULT(Enum, Name)**
-Requires a C++20 compiler.
 
-Declare and initialize an enum with the config-specified default value.
+Requires a C++20 compiler.  
+Declare and initialize an enum with the config-specified default value.  
 
 # Examples
 ```
@@ -33,6 +35,7 @@ struct Packed
 
     // Constructor to initialize values
     Packed() :
+        ENUMBRA_INIT_DEFAULT(Player1Directions),
         Player1Directions(EDirectionFlags::default_value()), // Initialize with config-defined default value
         Player2Directions(EDirectionFlags::SOUTH), // Initialize with fixed value
         Player3Directions() // NOT RECOMMENDED! 
