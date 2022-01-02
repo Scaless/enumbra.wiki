@@ -1,4 +1,4 @@
-# C++ Packed Enums
+# C++ Packed Enum Macros
 Both Value Enums and Flag Enums can be packed more tightly within a struct by utilizing bit fields.
 Several macros are provided to handle this:
 
