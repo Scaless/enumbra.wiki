@@ -50,7 +50,7 @@ struct Packed
 static_assert(sizeof(Packed) == 2); // each enum requires 4 bits and the underlying type is uint8_t
 
 // Bit field initializers are also supported on C++20 compilers:
-struct PackedInline
+struct PackedInlineInit
 {
     ENUMBRA_PACK_INIT(EDirectionFlags, Player1, EDirectionFlags::West);
     ENUMBRA_PACK_INIT(EDirectionFlags, Player2, EDirectionFlags::North | EDirectionFlags::South);
