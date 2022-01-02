@@ -2,18 +2,18 @@
 Both Value Enums and Flag Enums can be packed more tightly within a struct by utilizing bit fields.
 Several macros are provided to handle this:
 
-### ENUMBRA_PACK_UNINITIALIZED(Enum, Name)
+#### ENUMBRA_PACK_UNINITIALIZED(Enum, Name)
 
 Declare an enum. The value is NOT initialized, you must do so through your own constructor.
 
-### ENUMBRA_PACK_INIT(Enum, Name, InitValue)
+#### ENUMBRA_PACK_INIT(Enum, Name, InitValue)
 Requires a C++20 compiler.
 
 Declare and initialize an enum with a user-given value.
 
 The type of InitValue is checked at compile-time to make sure it is a valid enumbra type.
 
-### ENUMBRA_PACK_INIT_DEFAULT(Enum, Name)
+#### ENUMBRA_PACK_INIT_DEFAULT(Enum, Name)
 Requires a C++20 compiler.
 
 Declare and initialize an enum with the config-specified default value.
