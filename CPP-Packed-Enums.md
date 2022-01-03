@@ -67,4 +67,4 @@ It is implementation defined if bit fields may straddle type boundaries or intro
 * The underlying type of an enum determines the minimum storage, padding, and alignment.
 * Adjacent bit fields with differing underlying types may or may not share storage.
 * Bit fields are more compact in memory but require extra instructions to pack/unpack. Benchmark your use-case to determine if they are the right choice.
-* enumbra specific: The provided `|=`,`&=`, and `^=` operator overloads DO NOT return a reference, since doing so is not possible with bit fields.
+* enumbra specific: The provided `|=`,`&=`, and `^=` operator overloads for enum classes DO NOT return a reference, since doing so is not possible with bit fields.
