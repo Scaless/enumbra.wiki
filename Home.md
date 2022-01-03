@@ -1,4 +1,1 @@
-Feature Overview:
-
-C++
-* [[Packed Enums|CPP-Packed-Enums]]
+See the pages in the side bar for details.
