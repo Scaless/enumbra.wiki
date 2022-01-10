@@ -41,10 +41,15 @@ struct Packed
 
     // Constructor is required to initialize values!
     Packed() :
-        ENUMBRA_INIT_DEFAULT(Player1Directions), // Initialize with config-defined default value
-        ENUMBRA_INIT(Player2Directions, EDirectionFlags::SOUTH), // Initialize with a fixed value
-        Player3Directions() // NEVER DO THIS! 
-            // This will zero-initialize the value, but zero may not be a valid value for that enum!
+        // Initialize with config-defined default value
+        ENUMBRA_INIT_DEFAULT(Player1Directions), 
+        // Initialize with a fixed value
+        ENUMBRA_INIT(Player2Directions, EDirectionFlags::South), 
+        // This works too
+        ENUMBRA_INIT(Player3Directions, EDirectionFlags::South | EDirectionFlags::West), 
+        // NEVER DO THIS! 
+        // This will zero-initialize the value, but zero may not be a valid value for that enum!
+        Player4Directions() 
     { }
 };
 static_assert(sizeof(Packed) == 2); // each enum requires 4 bits and the underlying type is uint8_t
