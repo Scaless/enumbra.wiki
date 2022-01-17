@@ -71,5 +71,20 @@ All of the general rules of [C++ bit fields](https://en.cppreference.com/w/cpp/l
 It is implementation defined if bit fields may straddle type boundaries or introduce padding.
 * The underlying type of an enum determines the minimum storage, padding, and alignment.
 * Adjacent bit fields with differing underlying types may or may not share storage.
-* Bit fields are more compact in memory but require extra instructions to pack/unpack. Benchmark your use-case to determine if they are the right choice.
-* enumbra specific: The `|=`, `&=`, and `^=` operator overloads are not provided for the underlying enum class type, since doing so is not possible with bit fields (because bit fields cannot be passed as non-const references) and is otherwise an anti-pattern. 
+* Bit fields are more compact in memory but require extra instructions to read/modify/write. Benchmark your use-case to determine if they are the right choice.
+* enumbra specific: 
+    * The `|=`, `&=`, and `^=` operator overloads are not provided for the underlying enum class type, since doing so is not possible with bit fields (because bit fields cannot be passed as non-const references) and is otherwise an anti-pattern. 
+
+### Signed vs. Unsigned
+
+Because of the way signed integers map their ranges to bit fields, a bit field may require an additional bit of storage to accommodate the sign bit even if it is unused. For example, given the following enum:
+```
+  enum class EValueBits { A = 0, B = 1, C = 2, D = 3 }
+
+  int8_t  Value : 1; // maps to the range -1 - 0, unexpected! Some compilers will still allow `Value = 1` which should be out of range.
+  int8_t  Value : 2; // maps to the range -2 - 1, still not big enough
+  int8_t  Value : 3; // maps to the range -4 - 3, wasting space
+
+  uint8_t Value : 2; // maps to the range  0 - 3, best utilization of space
+```
+When using packed enums it is recommended to always prefer an unsigned underlying type if your enum does not contain negative values.
