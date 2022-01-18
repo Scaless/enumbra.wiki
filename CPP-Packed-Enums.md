@@ -75,6 +75,8 @@ It is implementation defined if bit fields may straddle type boundaries or intro
 * enumbra specific: 
     * The `|=`, `&=`, and `^=` operator overloads are not provided for the underlying enum class type, since doing so is not possible with bit fields (because bit fields cannot be passed as non-const references) and is otherwise an anti-pattern. 
 
+Raymond Chen has some good advice on the topic: https://devblogs.microsoft.com/oldnewthing/20081126-00/?p=20073
+
 ### Signed vs. Unsigned
 
 Because of the way signed integers map their ranges to bit fields, a bit field may require an additional bit of storage to accommodate the sign bit even if it is unused. For example, given the following enum:
