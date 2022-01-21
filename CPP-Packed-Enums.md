@@ -83,10 +83,12 @@ Because of the way signed integers map their ranges to bit fields, a bit field m
 ```
   enum class EValueBits { A = 0, B = 1, C = 2, D = 3 }
 
-  int8_t  Value : 1; // maps to the range -1 - 0, unexpected! Some compilers will still allow `Value = 1` which should be out of range.
-  int8_t  Value : 2; // maps to the range -2 - 1, still not big enough
-  int8_t  Value : 3; // maps to the range -4 - 3, wasting space
+  int8_t  Value : 1; // maps to the range -1 - 0, unexpected! Two's complement is fun!
+  int8_t  Value : 2; // maps to the range -2 - 1, Still not big enough
+  int8_t  Value : 3; // maps to the range -4 - 3, Wasting space
 
   uint8_t Value : 2; // maps to the range  0 - 3, best utilization of space
 ```
-When using packed enums it is recommended to always prefer an unsigned underlying type if your enum does not contain negative values.
+On top of this, signed bitfields have yet another disadvantage in that they must insert extra instructions to maintain the value of the sign bit when packing and unpacking.  
+https://godbolt.org/z/bqr8495fd  
+Here you can see the compiler required 3 instructions to expand the signed bitfield into EDI versus just 1 simple AND instruction for an unsigned bitfield.
