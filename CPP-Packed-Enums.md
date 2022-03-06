@@ -90,5 +90,5 @@ Because of the way signed integers map their ranges to bit fields, a bit field m
   uint8_t Value : 2; // maps to the range  0 - 3, best utilization of space
 ```
 On top of this, signed bitfields have yet another disadvantage in that they must insert extra instructions to maintain the value of the sign bit when packing and unpacking.  
-https://godbolt.org/z/bqr8495fd  
-Here you can see the compiler required 3 instructions to expand the signed bitfield into EDI versus just 1 simple AND instruction for an unsigned bitfield.
+
+Here you can see a worst-case example where the compiler required 3 instructions to expand the signed bitfield into EDI versus just 1 simple AND instruction for an unsigned bitfield: https://godbolt.org/z/PsccKoYc1
