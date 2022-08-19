@@ -1,5 +1,5 @@
 # Packed Enum Macros
-Both Value Enums and Flag Enums can be packed more tightly within a struct by utilizing bit fields.
+Value Enums and Flag Enums can be packed more tightly within a struct by utilizing bit fields.
 Several macros are provided to handle this:
 
 ### C++ 11/14/17
@@ -19,17 +19,22 @@ The type of InitValue is checked at compile-time to make sure it is a valid enum
 
 ### C++ 20
 
-**ENUMBRA_PACK_INIT(Enum, Name, InitValue)**
-
-Declare and initialize an enum with a user-given value.  
-The type of InitValue is checked at compile-time to make sure it is a valid enumbra type.  
+C++20 now allows default member initialization for bit-fields, making initialization simpler:
 
 **ENUMBRA_PACK_INIT_DEFAULT(Enum, Name)**
 
 Declare and initialize an enum with the config-specified default value.  
 
+**ENUMBRA_PACK_INIT(Enum, Name, InitValue)**
+
+Declare and initialize an enum with a given value.  
+The type of InitValue is checked at compile-time to make sure it is a valid enumbra type.  
+
 # Examples
+
+## C++11/14/17:
 ```
+// Using a flags enum that looks like this:
 enum class EDirectionFlags : uint8_t { North = 1, East = 2, South = 4, West = 8 }
 
 struct Packed
@@ -43,18 +48,26 @@ struct Packed
     Packed() :
         // Initialize with config-defined default value
         ENUMBRA_INIT_DEFAULT(Player1Directions), 
+
         // Initialize with a fixed value
         ENUMBRA_INIT(Player2Directions, EDirectionFlags::South), 
+
         // This works too
         ENUMBRA_INIT(Player3Directions, EDirectionFlags::South | EDirectionFlags::West), 
-        // NEVER DO THIS! 
-        // This will zero-initialize the value, but zero may not be a valid value for that enum!
+
+        // NOT RECOMMENDED! This will zero-initialize the value, but zero may not be a
+        // valid value for that enum! Prefer ENUMBRA_INIT_DEFAULT instead.
         Player4Directions() 
     { }
 };
 static_assert(sizeof(Packed) == 2); // each enum requires 4 bits and the underlying type is uint8_t
+```
+## C++20
+```
+// Using a flags enum that looks like this:
+enum class EDirectionFlags : uint8_t { North = 1, East = 2, South = 4, West = 8 }
 
-// Bit field initializers are also supported on C++20 compilers:
+// Bit field member initializers are now supported on C++20 compilers:
 struct PackedInlineInit
 {
     ENUMBRA_PACK_INIT(EDirectionFlags, Player1, EDirectionFlags::West);
@@ -73,14 +86,15 @@ It is implementation defined if bit fields may straddle type boundaries or intro
 * Adjacent bit fields with differing underlying types may or may not share storage.
 * Bit fields are more compact in memory but require extra instructions to read/modify/write. Benchmark your use-case to determine if they are the right choice.
 * enumbra specific: 
-    * The `|=`, `&=`, and `^=` operator overloads are not provided for the underlying enum class type, since doing so is not possible with bit fields (because bit fields cannot be passed as non-const references) and is otherwise an anti-pattern. 
+    * The `|=`, `&=`, and `^=` operator overloads are not provided for the underlying enum class type, since doing so is not possible with bit fields (because bit fields cannot be passed as non-const references). 
 
 Raymond Chen has some good advice on the topic: https://devblogs.microsoft.com/oldnewthing/20081126-00/?p=20073
 
 ### Signed vs. Unsigned
 
-Because of the way signed integers map their ranges to bit fields, a bit field may require an additional bit of storage to accommodate the sign bit even if it is unused. For example, given the following enum:
+Due to the way that signed integers map their ranges to bit fields, a bit field may require an additional bit of storage to accommodate the sign bit even if it is unused. For example, given the following enum:
 ```
+  // How many bits do we need to store these values?
   enum class EValueBits { A = 0, B = 1, C = 2, D = 3 }
 
   int8_t  Value : 1; // maps to the range -1 - 0, unexpected! Two's complement is fun!
