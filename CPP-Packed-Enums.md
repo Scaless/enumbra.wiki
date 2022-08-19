@@ -2,7 +2,7 @@
 Value Enums and Flag Enums can be packed more tightly within a struct by utilizing bit fields.
 Several macros are provided to handle this:
 
-### C++ 11/14/17
+## C++ 11/14/17
 
 **ENUMBRA_PACK_UNINITIALIZED(Enum, Name)**
 
@@ -17,7 +17,7 @@ Use inside a constructor initializer list to initialize the member with the conf
 Use inside a constructor initializer list to initialize the member with a user-given value.  
 The type of InitValue is checked at compile-time to make sure it is a valid enumbra type.  
 
-### C++ 20
+## C++ 20
 
 C++20 now allows default member initialization for bit-fields, making initialization simpler:
 
@@ -90,7 +90,7 @@ It is implementation defined if bit fields may straddle type boundaries or intro
 
 Raymond Chen has some good advice on the topic: https://devblogs.microsoft.com/oldnewthing/20081126-00/?p=20073
 
-### Signed vs. Unsigned
+## Signed vs. Unsigned
 
 Due to the way that signed integers map their ranges to bit fields, a bit field may require an additional bit of storage to accommodate the sign bit even if it is unused. For example, given the following enum:
 ```
