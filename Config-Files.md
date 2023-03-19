@@ -1,11 +1,7 @@
-# enumbra_config.toml
+# enumbra_config.json
 
-Global config file.
+File for configuring enumbra generation options.
 
-# cpp_config.toml
+# enums.json
 
-Configuration options for controlling C++ generation.
-
-# enums.toml
-
-Shared configuration for enums across all languages.
+Configuration for your enums.
