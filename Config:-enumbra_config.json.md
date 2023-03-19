@@ -151,16 +151,22 @@ For Flags Enums:
 ## bit_info_functions = true
 ```
 Generate functions for returning information on low level bit requirements
-value_enum::bits_required_storage(): Number of bits required to represent any possible valid value contained in the enum.
+
+value_enum::bits_required_storage(): 
+  Number of bits required to represent any possible valid value contained in the enum.
   Useful for storing bits where the least number of bits is desierable, i.e. bitfields
   Always > 0.
-value_enum::bits_required_transmission(): Number of bits required to represent the range of (maximum - minimum).
+value_enum::bits_required_transmission(): 
+  Number of bits required to represent the range of (maximum - minimum).
   Useful for sending bits over the wire where the least number of bits is desireable, i.e. serialization
   May be different from value_enum::bits_required_storage if the enum minimum starts at a non-zero value.
   Can be 0 if the enum contains only 1 value since no bits need to be transferred to represent a singular state.
 
-flags_enum::bits_required_storage(): Number of bits required to represent all possible valid values contained in the enum. Always > 0.
-flags_enum::bits_required_transmission(): Due to flags_enum minimum always being 0, this value should always be equal to flags_enum::bits_required_storage.
+flags_enum::bits_required_storage(): 
+  Number of bits required to represent all possible valid values contained in the enum.
+  Always > 0.
+flags_enum::bits_required_transmission(): 
+  Due to flags_enum minimum always being 0, this value should always be equal to flags_enum::bits_required_storage.
 ```
 
 ## enumbra_bitfield_macros = true
