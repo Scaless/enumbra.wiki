@@ -1,4 +1,3 @@
-# enumbra_config.json
 Enumbra uses JSON configuration files with the nlohmann parser: https://github.com/nlohmann/json
 
 An example configuration is available in the project's [examples](https://github.com/Scaless/enumbra/tree/main/examples/enumbra_config.json) directory.
