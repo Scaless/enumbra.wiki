@@ -95,7 +95,7 @@ enum class Complex : int64_t {
   UP = 1234,
   HEX = 0xBEEF,
   BINARY = 170,
-  SMALL = (-9223372036854775807 - 1), // https://stackoverflow.com/a/11270104
-//  BIG = 18446744073709551615 // Can't store this in an int64_t
+  SMALL = (-9223372036854775807 - 1), // Why subtract 1?: https://stackoverflow.com/a/11270104
+//BIG = 18446744073709551615 // This would cause a failure to generate the enum at all, so this couldn't happen
 }
 ```
