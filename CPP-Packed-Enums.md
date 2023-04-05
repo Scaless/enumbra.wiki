@@ -33,7 +33,7 @@ The type of InitValue is checked at compile-time to make sure it is a valid enum
 # Examples
 
 ## C++11/14/17:
-```
+```cpp
 // Using a flags enum that looks like this:
 enum class EDirectionFlags : uint8_t { North = 1, East = 2, South = 4, West = 8 }
 
@@ -63,7 +63,7 @@ struct Packed
 static_assert(sizeof(Packed) == 2); // each enum requires 4 bits and the underlying type is uint8_t
 ```
 ## C++20
-```
+```cpp
 // Using a flags enum that looks like this:
 enum class EDirectionFlags : uint8_t { North = 1, East = 2, South = 4, West = 8 }
 
@@ -93,7 +93,7 @@ Raymond Chen has some good advice on the topic: https://devblogs.microsoft.com/o
 ## Signed vs. Unsigned
 
 Due to the way that signed integers map their ranges to bit fields, a bit field may require an additional bit of storage to accommodate the sign bit even if it is unused. For example, given the following enum:
-```
+```cpp
   // How many bits do we need to store these values?
   enum class EValueBits { A = 0, B = 1, C = 2, D = 3 }
 
