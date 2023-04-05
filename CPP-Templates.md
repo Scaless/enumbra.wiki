@@ -30,7 +30,7 @@ Returns true if enumbra_base_t\<T\> is an enumbra Flags Enum.
 
 # Examples
 
-```
+```cpp
 template<typename T>
 void test_is_enumbra_type(const T& value)
 {
