@@ -2,7 +2,7 @@
 Value Enums and Flag Enums can be packed more tightly within a struct by utilizing bit fields.
 Several macros are provided to handle this:
 
-## C++ 11/14/17
+## C++ 14/17
 
 **ENUMBRA_PACK_UNINITIALIZED(Enum, Name)**
 
@@ -32,7 +32,7 @@ The type of InitValue is checked at compile-time to make sure it is a valid enum
 
 # Examples
 
-## C++11/14/17:
+## C++14/17:
 ```cpp
 // Using a flags enum that looks like this:
 enum class EDirectionFlags : uint8_t { North = 1, East = 2, South = 4, West = 8 }
