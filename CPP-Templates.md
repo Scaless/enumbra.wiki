@@ -34,18 +34,9 @@ Returns true if enumbra_base_t\<T\> is an enumbra Flags Enum.
 template<typename T>
 void test_is_enumbra_type(const T& value)
 {
-    if constexpr (is_enumbra_struct<T>()) {
-        // T is an enumbra struct type.
-        T x = value;
-        x.reset_zero();
-    }
-    else if constexpr (is_enumbra_scoped_enum<T>()) {
-        // T is an 'enum class' contained within an enumbra struct type.
-        // We can convert T from its enum class type to its parent struct type with enumbra_base_t
-        using base_type = enumbra_base_t<T>;
-        constexpr auto min = base_type::min();
-        base_type x = value;
-        x.reset_zero();
+   if constexpr (is_enumbra_enum<T>()) {
+        // T is an 'enum class' with enumbra generated functions.
+        constexpr auto min = enumbra::min<T>();
     }
     else if constexpr (std::is_enum_v<T>) {
         // T is just a regular c++ enum type.
