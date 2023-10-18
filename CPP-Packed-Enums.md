@@ -32,7 +32,7 @@ The type of InitValue is checked at compile-time to make sure it is a valid enum
 
 # Examples
 
-## C++14/17:
+## C++14/17
 ```cpp
 // Using a flags enum that looks like this:
 enum class EDirectionFlags : uint8_t { North = 1, East = 2, South = 4, West = 8 }
