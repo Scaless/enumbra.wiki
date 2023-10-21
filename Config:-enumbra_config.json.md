@@ -62,19 +62,6 @@ generates:
 cstdint is included by default to satisy the default size_types. You can modify the size_types array if you want to remove this dependency.
 ```
 
-## [value/flags]\_enum\_[name/value]\_[pre/post]fix = ""
-```
-Prepend or append additional text to enum names or values. All options are: 
-  value_enum_name_postfix: "",
-  value_enum_value_postfix: "",
-  value_enum_name_prefix: "",
-  value_enum_value_prefix: "",
-  flags_enum_name_postfix: "",
-  flags_enum_value_postfix: "",
-  flags_enum_name_prefix: "",
-  flags_enum_value_prefix: "",
-```
-
 ## default_value_enum_size_type = "unsigned32"
 ```
 Default type to use for value_enums where size is not specified
