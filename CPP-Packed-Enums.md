@@ -17,7 +17,7 @@ Use inside a constructor initializer list to initialize the member with the conf
 Use inside a constructor initializer list to initialize the member with a user-given value.  
 The type of InitValue is checked at compile-time to make sure it is a valid enumbra type.  
 
-## C++ 20
+## C++20
 
 C++20 now allows default member initialization for bit-fields, making initialization simpler:
 
