@@ -1,6 +1,6 @@
 # Packed Enum Macros
 Value Enums and Flag Enums can be packed more tightly within a struct by utilizing bit fields.
-Several macros are provided to handle this:
+Several macros are provided to make this easier:
 
 ## C++17
 
@@ -62,7 +62,7 @@ struct Packed
 };
 static_assert(sizeof(Packed) == 2); // each enum requires 4 bits and the underlying type is uint8_t
 ```
-## C++20
+## C++20/C++23
 ```cpp
 // Using a flags enum that looks like this:
 enum class EDirectionFlags : uint8_t { North = 1, East = 2, South = 4, West = 8 }
@@ -104,5 +104,3 @@ Due to the way that signed integers map their ranges to bit fields, a bit field 
   uint8_t Value : 2; // maps to the range  0 - 3, best utilization of space
 ```
 On top of this, signed bitfields have yet another disadvantage in that they must insert extra instructions to maintain the value of the sign bit when packing and unpacking.  
-
-Here you can see a worst-case example where the compiler required 3 instructions to expand the signed bitfield into EDI versus just 1 simple AND instruction for an unsigned bitfield: https://godbolt.org/z/PsccKoYc1
