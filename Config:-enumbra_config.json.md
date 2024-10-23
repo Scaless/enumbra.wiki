@@ -49,17 +49,16 @@ Generated include guard. Valid options are:
   "none": No guards will be generated. I don't know why you'd want this but it's an option.
 ```
 
-## additional_includes = [```<cstdint>```]
+## additional_includes = []
 ```
 Include your own headers here if required, e.g. if you are using your own custom underlying types
-REMEMBER: In JSON syntax the " character must be escaped when declaring relative paths.
+NOTE: In JSON syntax the " character must be escaped when declaring relative paths.
 ex: 
   additional_includes = ["<iostream>", "<string>", "\"my_library.h\""]
 generates:
   #include <iostream>
   #include <string>
   #include "my_library.h"
-cstdint is included by default to satisy the default size_types. You can modify the size_types array if you want to remove this dependency.
 ```
 
 ## default_value_enum_size_type = "unsigned32"
