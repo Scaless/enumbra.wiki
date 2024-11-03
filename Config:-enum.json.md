@@ -2,12 +2,6 @@ Enumbra uses JSON configuration files with the nlohmann parser: https://github.c
 
 An example configuration is available in the project's [examples](https://github.com/Scaless/enumbra/tree/main/examples/enum.json) directory.
 
-## block_name = "blockname"
-```
-Unique name for this block of enums.
-This is used in:
-  c_style header guards (automatically uppercased): ENUMBRA_BLOCKNAME_H
-```
 ## value_enum_default_value_style = "min"
 ```
 Value to use when determining the default value for Value Enum functions. 
